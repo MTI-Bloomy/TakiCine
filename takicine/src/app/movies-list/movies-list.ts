@@ -41,12 +41,12 @@ export class MoviesList implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.movies.set(this.movies().filter((film) => film.id !== id)));
 
+    this.messageService.clear('toast');
     this.messageService.add({
       severity: 'success',
       summary: 'Film supprimé !',
       detail: `Le film a bien été supprimé.`,
       key: 'toast',
-      life: 3000,
     });
   }
 
@@ -73,12 +73,12 @@ export class MoviesList implements OnInit {
     if (existingIndex === -1) {
       this.movies.set([...currentMovies, savedMovie]);
 
+      this.messageService.clear('toast');
       this.messageService.add({
         severity: 'success',
         summary: 'Nouveau film ajouté !',
         detail: `Le film "${savedMovie.title}" a bien été ajouté.`,
         key: 'toast',
-        life: 3000,
       });
 
       return;
@@ -88,12 +88,12 @@ export class MoviesList implements OnInit {
     updatedMovies[existingIndex] = savedMovie;
     this.movies.set(updatedMovies);
 
+    this.messageService.clear('toast');
     this.messageService.add({
       severity: 'success',
       summary: 'Film mis à jour !',
       detail: `Le film "${savedMovie.title}" a bien été mis à jour.`,
       key: 'toast',
-      life: 3000,
     });
   }
 }
