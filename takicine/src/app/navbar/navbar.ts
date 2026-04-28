@@ -26,11 +26,13 @@ export class Navbar implements OnInit {
         label: this.toTitleCase(this.title),
         icon: 'pi pi-home',
         routerLink: '/',
+        styleClass: 'navbar-link'
       },
       {
         label: 'Gestion des films',
         icon: 'pi pi-video',
         routerLink: '/movies',
+        styleClass: 'navbar-link'
       },
     ];
   }
