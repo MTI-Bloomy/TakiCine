@@ -1,1 +1,8 @@
-<p-menubar [model]="items" />
+<!doctype html>
+
+<p-menubar [model]="items"
+    [pt]="{root: 'navbar', itemLink: 'navbar-link', itemLabel:'navbar-label', itemIcon:'navbar-icon' }">
+    <ng-template #start>
+        <img src="assets/images/TakiCine-icon.png" alt="Image" height="80" class="mr-2" />
+    </ng-template>
+</p-menubar>

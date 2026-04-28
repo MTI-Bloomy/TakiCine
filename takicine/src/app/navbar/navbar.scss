@@ -1,0 +1,33 @@
+.navbar {
+    background-color: var(--mid-dark-color);
+}
+
+:host ::ng-deep {
+    .navbar-link {
+        background-color: var(--white-color) !important;
+        border-radius: 4px;
+        margin: 0 5px;
+        transition: background-color 0.3s;
+
+        .navbar-label,
+        .navbar-icon {
+            color: var(--dark-color) !important;
+        }
+
+        &:hover {
+            background-color: var(--light-color) !important;
+
+            .navbar-label,
+            .navbar-icon {
+                color: white !important;
+            }
+        }
+
+        .navbar-link:focus,
+        .navbar-link.p-menuitem-link:focus {
+            outline: none !important; // Supprime le contour standard
+            box-shadow: none !important; // Supprime l'ombre portée qui simule souvent un contour chez PrimeNG
+        }
+
+    }
+}
