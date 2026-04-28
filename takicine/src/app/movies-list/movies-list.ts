@@ -26,6 +26,8 @@ export class MoviesList implements OnInit {
   dialogVisibility: boolean = false;
   dialogType: 'Add' | 'Edit' = 'Add';
   selectedMovieId: number | null = null;
+  synopsisDialogVisible: boolean = false;
+  selectedSynopsis: string = '';
 
   ngOnInit(): void {
     this.refreshMovies();
@@ -95,5 +97,15 @@ export class MoviesList implements OnInit {
       detail: `Le film "${savedMovie.title}" a bien été mis à jour.`,
       key: 'toast',
     });
+  }
+
+  showSynopsis(synopsis: string): void {
+    this.selectedSynopsis = synopsis;
+    this.synopsisDialogVisible = true;
+  }
+
+  closeSynopsisDialog(): void {
+    this.synopsisDialogVisible = false;
+    this.selectedSynopsis = '';
   }
 }

@@ -19,7 +19,11 @@
       <td>{{ movies.title }}</td>
       <td>{{ movies.releaseDate | date }}</td>
       <td>{{ movies.director }}</td>
-      <td>{{ movies.synopsis | truncate: [128] }}</td>
+      <td>
+        <span (click)="showSynopsis(movies.synopsis)" style="cursor: pointer">
+          {{ movies.synopsis | truncate: [128] }}
+        </span>
+      </td>
       <td>
         <div class="flex gap-2">
           <p-button icon="pi pi-pencil" severity="info" (click)="showDialog('Edit', movies.id)" />
@@ -64,3 +68,14 @@
     ></app-ae-movie>
   </p-dialog>
 }
+<p-dialog
+  header="Synopsis complet"
+  [modal]="true"
+  [(visible)]="synopsisDialogVisible"
+  [closeOnEscape]="true"
+  dismissableMask="true"
+  (onHide)="closeSynopsisDialog()"
+  [style]="{ width: '50rem' }"
+>
+  <p>{{ selectedSynopsis }}</p>
+</p-dialog>
