@@ -19,6 +19,7 @@ export class AEMovie implements OnInit {
 
   movieId = input<number>(-1);
   @Output() dialogClosed = new EventEmitter<void>();
+  @Output() movieSaved = new EventEmitter<Movie>();
   releaseDate: Date | null = null;
   submitted = signal(false);
   isSaving = signal(false);
@@ -96,7 +97,10 @@ export class AEMovie implements OnInit {
         : this.moviesApi.updateMovie(payload);
 
     request$.pipe(finalize(() => this.isSaving.set(false))).subscribe({
-      next: () => this.dialogClosed.emit(),
+      next: (savedMovie) => {
+        this.movieSaved.emit(savedMovie);
+        this.dialogClosed.emit();
+      },
       error: () => this.errorMessage.set('Une erreur est survenue. Veuillez reessayer.'),
     });
   }

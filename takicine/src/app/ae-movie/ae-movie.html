@@ -1,4 +1,4 @@
-<form class="movie-form" (ngSubmit)="saveMovie()">
+<form class="movie-form" (ngSubmit)="saveMovie()" (keydown.escape)="$event.stopPropagation()">
   <h1>{{ movieId() === -1 ? 'Ajouter un film' : 'Modifier un film' }}</h1>
 
   <div class="input-group">

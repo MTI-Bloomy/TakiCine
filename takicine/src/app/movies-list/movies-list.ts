@@ -23,8 +23,13 @@ export class MoviesList implements OnInit {
 
   dialogVisibility: boolean = false;
   dialogType: 'Add' | 'Edit' = 'Add';
+  selectedMovieId: number | null = null;
 
   ngOnInit(): void {
+    this.refreshMovies();
+  }
+
+  refreshMovies(): void {
     this.moviesApi.getMovies().subscribe((res) => this.movies.set(res));
   }
 
@@ -35,12 +40,33 @@ export class MoviesList implements OnInit {
       .subscribe(() => this.movies.set(this.movies().filter((film) => film.id !== id)));
   }
 
-  showDialog(type: 'Add' | 'Edit'): void {
+  showDialog(type: 'Add' | 'Edit', movieId?: number): void {
     this.dialogType = type;
+    this.selectedMovieId = type === 'Edit' ? (movieId ?? null) : null;
     this.dialogVisibility = true;
   }
 
   closeDialog(): void {
     this.dialogVisibility = false;
+    this.selectedMovieId = null;
+  }
+
+  onMovieSaved(savedMovie: Movie): void {
+    if (savedMovie.id === undefined || savedMovie.id === null) {
+      this.refreshMovies();
+      return;
+    }
+
+    const currentMovies = this.movies();
+    const existingIndex = currentMovies.findIndex((movie) => movie.id === savedMovie.id);
+
+    if (existingIndex === -1) {
+      this.movies.set([...currentMovies, savedMovie]);
+      return;
+    }
+
+    const updatedMovies = [...currentMovies];
+    updatedMovies[existingIndex] = savedMovie;
+    this.movies.set(updatedMovies);
   }
 }
