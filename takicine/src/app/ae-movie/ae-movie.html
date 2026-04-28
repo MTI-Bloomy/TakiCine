@@ -1,4 +1,4 @@
-<form class="movie-form" (ngSubmit)="saveMovie()">
+<form class="movie-form" (ngSubmit)="saveMovie()" (keydown.escape)="$event.stopPropagation()">
   <h1>{{ movieId() === -1 ? 'Ajouter un film' : 'Modifier un film' }}</h1>
 
   <div class="input-group">
@@ -68,6 +68,79 @@
       }
       <small class="counter">{{ movie().synopsis.length }}/500</small>
     </div>
+  </div>
+
+  <div class="input-group">
+    <label for="image">Image</label>
+    <input
+      #imageInput
+      id="image"
+      class="hidden-file-input"
+      type="file"
+      accept="image/*"
+      (change)="onImageSelected($event)"
+    />
+
+    @if (imagePreviewUrl()) {
+      <div class="image-preview-card">
+        <img class="image-preview" [src]="imagePreviewUrl()" alt="Apercu de l'image du film" />
+        <p-button
+          type="button"
+          label="Modifier l'image"
+          icon="pi pi-upload"
+          severity="secondary"
+          [outlined]="true"
+          (click)="openFilePicker(imageInput)"
+        />
+        @if (movie().image && !selectedImageFile) {
+          <p-button
+            type="button"
+            label="Supprimer l'image actuelle"
+            icon="pi pi-trash"
+            severity="danger"
+            [text]="true"
+            [disabled]="isSaving()"
+            (click)="deleteExistingImage(imageInput)"
+          />
+        }
+        @if (selectedImageFile) {
+          <p-button
+            type="button"
+            label="Supprimer l'image selectionnee"
+            icon="pi pi-trash"
+            severity="danger"
+            [text]="true"
+            (click)="clearSelectedImage(imageInput)"
+          />
+        }
+      </div>
+    } @else {
+      <div
+        class="upload-dropzone"
+        [class.drag-active]="isDragActive()"
+        tabindex="0"
+        role="button"
+        (click)="openFilePicker(imageInput)"
+        (keydown.enter)="openFilePicker(imageInput)"
+        (keydown.space)="$event.preventDefault(); openFilePicker(imageInput)"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
+        <p class="upload-title">Dépose ton image ici</p>
+        <p class="upload-subtitle">ou clique pour parcourir tes fichiers</p>
+      </div>
+    }
+
+    @if (selectedImageFile) {
+      <small class="counter">Nouvelle image: {{ selectedImageFile.name }}</small>
+    } @else if (movie().image) {
+      <small class="counter">Image existante detectee.</small>
+    }
+
+    @if (imageError()) {
+      <small class="error-text">{{ imageError() }}</small>
+    }
   </div>
 
   @if (errorMessage()) {

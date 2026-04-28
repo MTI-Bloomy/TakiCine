@@ -19,19 +19,16 @@
       <td>{{ movies.title }}</td>
       <td>{{ movies.releaseDate | date }}</td>
       <td>{{ movies.director }}</td>
-      <td>{{ movies.synopsis | truncate: [128] }}</td>
-      <td class="flex gap-2">
-        <p-button icon="pi pi-pencil" severity="info" (click)="showDialog('Edit')" />
-        @if (dialogType === 'Edit') {
-          <p-dialog
-            header="Edit movie"
-            [modal]="true"
-            [(visible)]="dialogVisibility"
-            [style]="{ width: '50rem' }"
-            ><app-ae-movie [movieId]="movies.id" (dialogClosed)="closeDialog()"></app-ae-movie
-          ></p-dialog>
-        }
-        <p-button icon="pi pi-trash" severity="danger" (click)="deleteMovie(movies.id)" />
+      <td>
+        <span (click)="showSynopsis(movies.synopsis)" style="cursor: pointer">
+          {{ movies.synopsis | truncate: [128] }}
+        </span>
+      </td>
+      <td>
+        <div class="flex gap-2">
+          <p-button icon="pi pi-pencil" severity="info" (click)="showDialog('Edit', movies.id)" />
+          <p-button icon="pi pi-trash" severity="danger" (click)="deleteMovie(movies.id)" />
+        </div>
       </td>
     </tr>
   </ng-template>
@@ -41,13 +38,44 @@
     </tr>
   </ng-template>
 </p-table>
-@if (dialogType === 'Add') {
+@if (dialogType === 'Add' && dialogVisibility) {
   <p-dialog
     header="Add a new movie"
     [modal]="true"
     [(visible)]="dialogVisibility"
+    [closeOnEscape]="false"
+    dismissableMask="true"
+    (onHide)="closeDialog()"
     [style]="{ width: '50rem' }"
   >
-    <app-ae-movie (dialogClosed)="closeDialog()"></app-ae-movie>
+    <app-ae-movie (dialogClosed)="closeDialog()" (movieSaved)="onMovieSaved($event)"></app-ae-movie>
   </p-dialog>
 }
+@if (dialogType === 'Edit' && selectedMovieId !== null && dialogVisibility) {
+  <p-dialog
+    header="Edit movie"
+    [modal]="true"
+    [(visible)]="dialogVisibility"
+    [closeOnEscape]="false"
+    dismissableMask="true"
+    (onHide)="closeDialog()"
+    [style]="{ width: '50rem' }"
+  >
+    <app-ae-movie
+      [movieId]="selectedMovieId"
+      (dialogClosed)="closeDialog()"
+      (movieSaved)="onMovieSaved($event)"
+    ></app-ae-movie>
+  </p-dialog>
+}
+<p-dialog
+  header="Synopsis complet"
+  [modal]="true"
+  [(visible)]="synopsisDialogVisible"
+  [closeOnEscape]="true"
+  dismissableMask="true"
+  (onHide)="closeSynopsisDialog()"
+  [style]="{ width: '50rem' }"
+>
+  <p>{{ selectedSynopsis }}</p>
+</p-dialog>
