@@ -60,11 +60,11 @@ export class MoviesApi {
     const formData = new FormData();
     formData.append('filmImage', file);
 
-    return this.httpClient.put<void>(`${this.url}/${movieId}/image`, formData);
+    return this.httpClient.put<void>(`${this.url}/movies/${movieId}/image`, formData);
   }
 
   deleteMovieImage(movieId: number): Observable<void> {
-    return this.httpClient.delete<void>(`${this.url}/${movieId}/image`);
+    return this.httpClient.delete<void>(`${this.url}/movies/${movieId}/image`);
   }
 
   deleteMovie(id: number): Observable<void> {
