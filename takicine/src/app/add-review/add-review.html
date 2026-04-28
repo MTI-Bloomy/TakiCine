@@ -1,0 +1,69 @@
+<p-dialog
+  [header]="movie() ? 'Laisser un avis pour ' + movie()!.title : 'Laisser un avis'"
+  [modal]="true"
+  [visible]="visible()"
+  (visibleChange)="$event ? null : closeDialog()"
+  [style]="{ width: '42rem', maxWidth: '95vw' }"
+>
+  @if (movie()) {
+    <div class="review-form">
+      <h1>Ajouter une review</h1>
+      <p class="review-form__synopsis">{{ movie()!.synopsis }}</p>
+
+      <div class="input-group">
+        <label for="reviewText">Votre avis</label>
+        <textarea
+          pTextarea
+          id="reviewText"
+          name="reviewText"
+          [ngModel]="reviewText()"
+          (ngModelChange)="reviewText.set($event)"
+          rows="5"
+          maxlength="500"
+          [class.invalid]="isInvalidField(reviewText())"
+          placeholder="Ecris ton commentaire ici"
+        ></textarea>
+        <div class="meta-row">
+          @if (isInvalidField(reviewText())) {
+            <small class="error-text">Votre avis est obligatoire.</small>
+          }
+          <small class="counter">{{ reviewText().length }}/500</small>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="rating">Note</label>
+        <p-rating
+          id="rating"
+          name="rating"
+          [ngModel]="rating()"
+          (ngModelChange)="rating.set($event)"
+        ></p-rating>
+        @if (rating() === 0 && submitted()) {
+          <small class="error-text">Vous devez noter le film.</small>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="global-error">{{ errorMessage() }}</p>
+      }
+
+      <div class="actions">
+        <p-button
+          label="Annuler"
+          severity="secondary"
+          [outlined]="true"
+          (click)="closeDialog()"
+          [disabled]="isSaving()"
+        />
+        <p-button
+          label="Envoyer"
+          icon="pi pi-send"
+          [loading]="isSaving()"
+          [disabled]="isFormInvalid()"
+          (click)="sendReview()"
+        />
+      </div>
+    </div>
+  }
+</p-dialog>
