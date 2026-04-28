@@ -14,7 +14,10 @@
     <p class="card-text">{{ movie.synopsis }}</p>
 
     <ng-template #footer>
-      <p-rating [(ngModel)]="movie.rate" [readonly]="true"></p-rating>
+      <div class="rating-row">
+        <p-rating [(ngModel)]="movie.rate" [readonly]="true"></p-rating>
+        <span class="rating-value">({{ movie.rate ?? 0 }}/5)</span>
+      </div>
     </ng-template>
   </p-card>
 </div>

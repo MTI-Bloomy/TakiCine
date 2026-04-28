@@ -26,3 +26,17 @@ p-card {
     color: var(--primary-color, #3498db);
   }
 }
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.rating-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-color-secondary, #6b7280);
+}

@@ -24,8 +24,8 @@ export class AddReview {
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reviewSaved = new EventEmitter<void>();
 
-  reviewText = signal('');
-  rating = signal(0);
+  reviewText = '';
+  rating = 0;
   submitted = signal(false);
   isSaving = signal(false);
   errorMessage = signal('');
@@ -34,8 +34,12 @@ export class AddReview {
     return this.submitted() && !value.trim();
   }
 
+  isRatingInvalid(): boolean {
+    return this.submitted() && !this.rating;
+  }
+
   isFormInvalid(): boolean {
-    return !this.reviewText().trim() || !this.rating();
+    return !this.reviewText.trim() || !this.rating;
   }
 
   closeDialog(): void {
@@ -44,13 +48,13 @@ export class AddReview {
   }
 
   private resetForm(): void {
-    this.reviewText.set('');
-    this.rating.set(0);
+    this.reviewText = '';
+    this.rating = 0;
     this.submitted.set(false);
     this.errorMessage.set('');
   }
 
-  sendReview(): void {
+  saveReview(): void {
     this.submitted.set(true);
     this.errorMessage.set('');
 
@@ -66,8 +70,8 @@ export class AddReview {
       movie: {
         id: currentMovie.id,
       },
-      rate: this.rating(),
-      text: this.reviewText().trim(),
+      rate: this.rating,
+      text: this.reviewText.trim(),
       reviewDate: new Date().toISOString(),
     };
 

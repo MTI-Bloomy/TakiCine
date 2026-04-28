@@ -3,10 +3,12 @@
   [modal]="true"
   [visible]="visible()"
   (visibleChange)="$event ? null : closeDialog()"
+  [dismissableMask]="true"
+  [closeOnEscape]="true"
   [style]="{ width: '42rem', maxWidth: '95vw' }"
 >
   @if (movie()) {
-    <div class="review-form">
+    <form class="review-form" (ngSubmit)="saveReview()" (keydown.escape)="$event.stopPropagation()">
       <h1>Ajouter une review</h1>
       <p class="review-form__synopsis">{{ movie()!.synopsis }}</p>
 
@@ -16,30 +18,24 @@
           pTextarea
           id="reviewText"
           name="reviewText"
-          [ngModel]="reviewText()"
-          (ngModelChange)="reviewText.set($event)"
+          [(ngModel)]="reviewText"
           rows="5"
           maxlength="500"
-          [class.invalid]="isInvalidField(reviewText())"
+          [class.invalid]="isInvalidField(reviewText)"
           placeholder="Ecris ton commentaire ici"
         ></textarea>
         <div class="meta-row">
-          @if (isInvalidField(reviewText())) {
+          @if (isInvalidField(reviewText)) {
             <small class="error-text">Votre avis est obligatoire.</small>
           }
-          <small class="counter">{{ reviewText().length }}/500</small>
+          <small class="counter">{{ reviewText.length }}/500</small>
         </div>
       </div>
 
       <div class="input-group">
         <label for="rating">Note</label>
-        <p-rating
-          id="rating"
-          name="rating"
-          [ngModel]="rating()"
-          (ngModelChange)="rating.set($event)"
-        ></p-rating>
-        @if (rating() === 0 && submitted()) {
+        <p-rating id="rating" name="rating" [(ngModel)]="rating"></p-rating>
+        @if (isRatingInvalid()) {
           <small class="error-text">Vous devez noter le film.</small>
         }
       </div>
@@ -59,11 +55,11 @@
         <p-button
           label="Envoyer"
           icon="pi pi-send"
+          type="submit"
           [loading]="isSaving()"
           [disabled]="isFormInvalid()"
-          (click)="sendReview()"
         />
       </div>
-    </div>
+    </form>
   }
 </p-dialog>
