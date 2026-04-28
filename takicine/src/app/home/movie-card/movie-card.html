@@ -1,0 +1,17 @@
+<div class="flex items-center justify-center">
+  <p-card [style]="{ width: '25rem', overflow: 'hidden' }">
+    @if (movie.image) {
+      <ng-template #header>
+        <img class="w-full" [src]="'http://localhost:8080/movies/' + movie.id + '/image'" alt="" />
+      </ng-template>
+    }
+
+    <ng-template #title>{{ movie.title }}</ng-template>
+
+    <p class="card-text">{{ movie.synopsis }}</p>
+
+    <ng-template #footer>
+      <p-rating [(ngModel)]="movie.rate" [readonly]="true"></p-rating>
+    </ng-template>
+  </p-card>
+</div>

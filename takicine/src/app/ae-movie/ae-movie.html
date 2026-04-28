@@ -1,0 +1,94 @@
+<form class="movie-form" (ngSubmit)="saveMovie()">
+  <h1>{{ movieId() === -1 ? 'Ajouter un film' : 'Modifier un film' }}</h1>
+
+  <div class="input-group">
+    <label for="title">Titre</label>
+    <input
+      pInputText
+      id="title"
+      name="title"
+      [(ngModel)]="movie().title"
+      maxlength="120"
+      [class.invalid]="isInvalidField(movie().title)"
+      placeholder="Ex: Interstellar"
+    />
+    @if (isInvalidField(movie().title)) {
+      <small class="error-text">Le titre est obligatoire.</small>
+    }
+  </div>
+
+  <div class="input-group">
+    <label for="director">Realisateur</label>
+    <input
+      pInputText
+      id="director"
+      name="director"
+      [(ngModel)]="movie().director"
+      maxlength="120"
+      [class.invalid]="isInvalidField(movie().director)"
+      placeholder="Ex: Christopher Nolan"
+    />
+    @if (isInvalidField(movie().director)) {
+      <small class="error-text">Le realisateur est obligatoire.</small>
+    }
+  </div>
+
+  <div class="input-group">
+    <label for="releaseDate">Date de sortie</label>
+    <p-datepicker
+      [(ngModel)]="releaseDate"
+      id="releaseDate"
+      name="releaseDate"
+      [showIcon]="true"
+      appendTo="body"
+      dateFormat="dd/mm/yy"
+      placeholder="jj/mm/aaaa"
+      [class.invalid]="isReleaseDateInvalid()"
+    />
+    @if (isReleaseDateInvalid()) {
+      <small class="error-text">La date de sortie est obligatoire.</small>
+    }
+  </div>
+
+  <div class="input-group">
+    <label for="synopsis">Synopsis</label>
+    <textarea
+      pTextarea
+      id="synopsis"
+      name="synopsis"
+      [(ngModel)]="movie().synopsis"
+      rows="5"
+      maxlength="500"
+      [class.invalid]="isInvalidField(movie().synopsis)"
+      placeholder="Resume court du film"
+    ></textarea>
+    <div class="meta-row">
+      @if (isInvalidField(movie().synopsis)) {
+        <small class="error-text">Le synopsis est obligatoire.</small>
+      }
+      <small class="counter">{{ movie().synopsis.length }}/500</small>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="global-error">{{ errorMessage() }}</p>
+  }
+
+  <div class="actions">
+    <p-button
+      label="Annuler"
+      severity="secondary"
+      [outlined]="true"
+      (click)="close()"
+      [disabled]="isSaving()"
+    />
+
+    <p-button
+      type="submit"
+      [label]="movieId() === -1 ? 'Ajouter' : 'Mettre a jour'"
+      [severity]="movieId() === -1 ? 'success' : 'warn'"
+      [loading]="isSaving()"
+      [disabled]="isFormInvalid()"
+    />
+  </div>
+</form>
